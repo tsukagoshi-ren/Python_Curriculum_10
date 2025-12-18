@@ -1,0 +1,80 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+    <h2>TODO一覧 ({{ todos.count }}件)</h2>
+
+    {% if todos %}
+        <h3>未完了タスク</h3>
+        <table border="1" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>タイトル</th>
+                    <th>内容</th>
+                    <th>完了</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for todo in todos %}
+                    <tr>
+                        <td style="width: 200px;"><a href="{% url 'todo_detail' todo.id %}">{{ todo.title }}</a></td>
+                        <td style="width: 400px;">{{ todo.content|truncatewords:20 }}</td>
+                        <td style="width: 50px;">{{ todo.is_completed|yesno:"はい,いいえ" }}</td>
+                        <td style="width: 70px;"><a href="{% url 'todo_edit' todo.id %}" class="btn btn-xs" style="font-size: 1em; padding: 5px 6px;">編集</a></td>
+                        <td style="width: 70px;">
+                            <!-- <a href="{% url 'todo_toggle' todo.id %}" class="btn btn-toggle" style="font-size: 1em; padding: 5px 6px;">完了</a> -->
+                            <form method="POST" action="{% url 'todo_toggle' todo.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-toggle" style="font-size: 1em; padding: 5px 6px;">完了</button>
+                            </form>
+                        </td>
+                        <td style="width: 70px;"><a href="{% url 'todo_delete' todo.id %}" class="btn btn-danger" style="font-size: 1em; padding: 5px 6px;">削除</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %} 
+        <p>未完了タスクはありません。</p>
+    {% endif %}
+
+    <hr>
+
+    {% if todos_comp %}
+        <h3>完了タスク</h3>
+        <table border="1" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>タイトル</th>
+                    <th>内容</th>
+                    <th>完了</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for todo in todos_comp %}
+                    <tr>
+                        <td style="width: 200px;"><a href="{% url 'todo_detail' todo.id %}">{{ todo.title }}</a></td>
+                        <td style="width: 400px;">{{ todo.content|truncatewords:20 }}</td>
+                        <td style="width: 50px;">{{ todo.is_completed|yesno:"はい,いいえ" }}</td>
+                        <td style="width: 70px;"><a href="{% url 'todo_edit' todo.id %}" class="btn btn-xs" style="font-size: 1em; padding: 5px 6px;">編集</a></td>
+                        <td style="width: 70px;">
+                            <!-- <a href="{% url 'todo_toggle' todo.id %}" class="btn btn-toggle" style="font-size: 1em; padding: 5px 6px;">未完了</a> -->
+                            <form method="POST" action="{% url 'todo_toggle' todo_id=todo.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-toggle" style="font-size: 1em; padding: 5px 6px;">未完了</button>
+                            </form>
+                        </td>
+                        <td style="width: 70px;"><a href="{% url 'todo_delete' todo.id %}" class="btn btn-danger" style="font-size: 1em; padding: 5px 6px;">削除</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>完了済みタスクはありません。</p>
+    {% endif %}
+
+{% endblock %}

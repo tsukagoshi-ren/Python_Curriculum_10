@@ -1,0 +1,24 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+    <h2>{{ todo.title }}</h2>
+    <div class="todo">
+        <p>{{ todo.content|linebreaks }}</p>
+        <small>作成日: {{ todo.created_at|date:"Y-m-d H:i:s" }}</small>
+    </div>
+
+    <div style="margin-top: 20px;" class="button-group">
+        <a href="{% url 'todo_list' %}" class="btn">一覧に戻る</a>
+        <a href="{% url 'todo_edit' todo.id %}" class="btn">編集</a>
+        <form method="POST" action="{% url 'todo_toggle' todo_id=todo.id %}" style="display: inline-block;">
+        {% csrf_token %}
+        {% if todo.is_completed %}
+            <button type="submit" class="btn btn-toggle">未完了</button>
+        {% else %}
+            <button type="submit" class="btn btn-toggle">完了</button>
+        {% endif %}
+        </form>
+        <a href="{% url 'todo_delete' todo.id %}" class="btn btn-danger">削除</a>
+    </div>
+    
+{% endblock %}
